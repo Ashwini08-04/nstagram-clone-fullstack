@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Instagram Clone</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ===================================== -->
+<!-- Navbar -->
+<!-- ===================================== -->
+
+<nav>
+
+    <nav>
+
+    <div class="logo">
+
+        <img
+            src="https://cdn-icons-png.flaticon.com/128/174/174855.png"
+            alt="Instagram Logo"
+            class="insta-logo"
+        >
+
+        <h2>Instagram</h2>
+
+    </div>
+
+    <div class="nav-btns">
+
+        <button>Log In</button>
+
+        <button>Sign Up</button>
+
+    </div>
+
+</nav>
+
+    <div class="nav-icons">
+
+        <a href="/posts/new">
+
+            <i class="fa-regular fa-square-plus"></i>
+
+        </a>
+
+        <i class="fa-solid fa-bars"></i>
+
+    </div>
+
+</nav>
+
+<!-- ===================================== -->
+<!-- Profile -->
+<!-- ===================================== -->
+
+<section class="profile">
+
+    <img
+        src="<%= profile.profileImg %>"
+        class="profile-img"
+        alt="Profile Image"
+    >
+
+    <div class="info">
+
+        <h1 class="username">
+
+            <%= profile.username %>
+
+        </h1>
+
+        <h3>
+
+            <%= profile.name %>
+
+        </h3>
+
+        <p>
+
+            <%= profile.bio %>
+
+        </p>
+
+        <div class="stats">
+
+            <span>
+
+                <b><%= posts.length %></b>
+
+                Posts
+
+            </span>
+
+            <span>
+
+                <b><%= profile.followers %></b>
+
+                Followers
+
+            </span>
+
+            <span>
+
+                <b><%= profile.following %></b>
+
+                Following
+
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- Story Highlights -->
+<!-- ===================================== -->
+
+<section class="stories">
+
+    <div class="story">
+
+        <img src="/images/story1.jpg">
+
+        <p>Travel</p>
+
+    </div>
+
+    <div class="story">
+
+        <img src="/images/story2.jpg">
+
+        <p>Family</p>
+
+    </div>
+
+    <div class="story">
+
+        <img src="/images/story3.jpg">
+
+        <p>Friends</p>
+
+    </div>
+
+    <div class="story">
+
+        <img src="/images/story4.jpg">
+
+        <p>Nature</p>
+
+    </div>
+
+    <div class="story">
+
+        <img src="/images/story5.jpg">
+
+        <p>Pets</p>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- Tabs -->
+<!-- ===================================== -->
+
+<section class="tabs">
+
+    <div class="tab active">
+
+        <i class="fa-solid fa-table-cells"></i>
+
+        <span>Posts</span>
+
+    </div>
+
+    <div class="tab">
+
+        <i class="fa-solid fa-film"></i>
+
+        <span>Reels</span>
+
+    </div>
+
+    <div class="tab">
+
+        <i class="fa-regular fa-user"></i>
+
+        <span>Tagged</span>
+
+    </div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- Posts Grid Starts -->
+<!-- ===================================== -->
+
+<section class="posts">
+        <% for(let post of posts){ %>
+
+        <div class="post">
+
+            <a href="/posts/<%= post.id %>">
+
+                <img
+                    src="<%= post.image %>"
+                    class="grid-img"
+                    alt="Instagram Post"
+                >
+
+                <div class="overlay">
+
+                    <div class="overlay-content">
+
+                        <span>
+                            <i class="fa-solid fa-heart"></i>
+                            <%= post.likes.toLocaleString() %>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<!-- ===================================== -->
+<!-- Bottom Navigation -->
+<!-- ===================================== -->
+
+<footer>
+
+    <a href="/profile" class="active">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="#">
+        <i class="fa-solid fa-film"></i>
+    </a>
+
+    <a href="/posts/new">
+        <i class="fa-regular fa-square-plus"></i>
+    </a>
+
+    <a href="#">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </a>
+
+    <a href="/profile">
+
+        <img
+            src="<%= profile.profileImg %>"
+            class="footer-profile"
+            alt="Profile"
+        >
+
+    </a>
+
+</footer>
+
+</body>
+</html>
